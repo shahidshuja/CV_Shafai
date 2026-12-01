@@ -1,0 +1,32 @@
+# When you edit data/experience.yml by hand, refresh the list of current roles
+# shown as tick-boxes in the "Log a new job" and "End a current role" forms.
+name: Refresh job forms
+
+on:
+  push:
+    branches: [main]
+    paths: [data/experience.yml, scripts/sync_forms.py, scripts/roles.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/sync_forms.py
+      - name: Commit if the forms changed
+        run: |
+          git add .github/ISSUE_TEMPLATE/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh job forms from data/experience.yml"
+          git pull --rebase && git push

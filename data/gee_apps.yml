@@ -1,4 +1,5 @@
 # Google Earth Engine apps section.
+# image: a full https:// link, or a picture uploaded to assets/gee/ like "assets/gee/lst.jpg"
 # color: teal | accent | red | green | amber | purple  (the first tag gets this colour)
 heading: "Google Earth Engine applications · 5 deployed · live & public"
 intro: "Independently designed, built, and deployed on GEE — no dedicated software engineering support. Each app is a full-stack geospatial monitoring tool publicly accessible to government stakeholders and researchers."

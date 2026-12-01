@@ -1,10 +1,13 @@
 # Your headline details. Edit any line, commit, and the site rebuilds itself.
 
 name: "(Ir.) Shahid S. Shafai"
+# Headline under your name (also used in the browser tab and the footer).
+#   headline: auto   -> taken from your newest current job: the first entry in
+#                       data/experience.yml whose dates say "Present". That entry can
+#                       set `headline:` and `affiliation:` to word it differently.
+#   headline: manual -> always use title / affiliation below.
+headline: auto
 title: "Research Scientist · Remote Sensing & Geo-AI"
-page_title: "(Ir.) Shahid S. Shafai — Research Scientist"
-meta_description: "Interactive Resume — (Ir.) Shahid S. Shafai · Research Scientist · Remote Sensing & Geo-AI · SKUAST-K · Farm2i"
-
 affiliation:
   - "Remote Sensing and Geoinformatics Lab, SKUAST-K"
   - "Shalimar – 190025, Jammu & Kashmir, India"
@@ -55,8 +58,9 @@ summary: >-
   perennial horticulture under Himalayan agro-climatic conditions.
 
 footer:
+  # The first footer line is your headline; these lines follow it.
   lines:
-    - "Research Scientist · SKUAST-K Shalimar · Founder, Farm2i"
+    - "Founder, Farm2i"
   links:
     - { label: "github.com/shahidshuja", url: "https://github.com/shahidshuja" }
     - { label: "shahidshafai@gmail.com", url: "mailto:shahidshafai@gmail.com" }

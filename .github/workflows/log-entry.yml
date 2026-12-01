@@ -23,6 +23,7 @@ jobs:
       (startsWith(github.event.issue.title, '[log ') ||
        contains(github.event.issue.body, '### Role / title') ||
        contains(github.event.issue.body, '### Award / title') ||
+       contains(github.event.issue.body, '### Roles to end') ||
        (contains(github.event.issue.body, '### Authors') && contains(github.event.issue.body, '### Venue')))
     runs-on: ubuntu-latest
     steps:
@@ -39,6 +40,8 @@ jobs:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
         run: python scripts/log_entry.py
+      - name: Refresh the job forms' list of current roles
+        run: python scripts/sync_forms.py
       - name: Check the page still builds
         run: python scripts/build.py --out _site
       - name: Commit
@@ -47,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/ .github/ISSUE_TEMPLATE/
           git commit -m "Log new CV entry from issue #${ISSUE_NUMBER}"
           git pull --rebase && git push
       - name: Close the issue
@@ -59,7 +62,7 @@ jobs:
           ENDED: ${{ steps.add.outputs.ended }}
         run: |
           printf 'Added to `%s` and the site is redeploying (a few minutes).\n\n```yaml\n%s\n```\n' "$FILE" "$ENTRY" > comment.md
-          if [ -n "$ENDED" ]; then printf '\nAlso set an end date on your previous role: %s\n' "$ENDED" >> comment.md; fi
+          if [ -n "$ENDED" ]; then printf '\nEnded: %s\n' "$ENDED" >> comment.md; fi
           printf '\nTo change it later, edit that file.\n' >> comment.md
           gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --comment "$(cat comment.md)"
       - name: Report a problem

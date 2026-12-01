@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="{{ p.meta_description }}">
-<title>{{ p.page_title }}</title>
+<meta name="description" content="{{ h.meta }}">
+<title>{{ h.page_title }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(10,15,20,0.96);backdrop-fi
 .sv{font-size:26px;font-weight:600;font-family:var(--mono);line-height:1}
 .sl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-top:4px}
 section{padding:2.5rem 0;border-bottom:0.5px solid var(--border)}
-.st{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:1.5rem;font-family:var(--mono);display:flex;align-items:center;gap:10px}
+.st{font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:1.5rem;font-family:var(--mono);display:flex;align-items:center;gap:10px}
 .st::after{content:'';flex:1;height:0.5px;background:var(--border)}
 .card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--rl);padding:1.25rem}
 .card+.card{margin-top:10px}
@@ -116,6 +116,8 @@ footer{padding:2rem 0;display:flex;justify-content:space-between;align-items:fle
 .ptit a{color:inherit}
 .ptit a:hover{color:var(--accent)}
 .pcite{font-family:var(--mono);color:var(--text3);margin-left:6px;font-size:10px}
+.aimg{height:110px;margin:-16px -16px 12px;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:var(--bg3)}
+.aimg img{width:100%;height:100%;object-fit:cover;opacity:.9}
 .pb.au{background:var(--bg3);color:var(--text3);border:0.5px solid var(--border2)}
 @media print{
   nav{display:none}
@@ -149,9 +151,9 @@ footer{padding:2rem 0;display:flex;justify-content:space-between;align-items:fle
   <div class="hero">
     <div>
       <div class="hero-name">{{ p.name }}</div>
-      <div class="hero-role">{{ p.title }}</div>
+      <div class="hero-role">{{ h.title }}</div>
       <div class="hero-inst">
-        {% for line in p.affiliation %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+        {% for line in h.affiliation %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
         {% if p.affiliation_note %} &nbsp;·&nbsp; <em>{{ p.affiliation_note }}</em>{% endif %}
 
       </div>
@@ -352,7 +354,11 @@ footer{padding:2rem 0;display:flex;justify-content:space-between;align-items:fle
     <div class="ag">
       {% for a in awards %}
       <div class="ac">
+        {% if a.image %}
+        <div class="aimg"><img src="{{ a.image }}" alt="{{ a.image_alt or a.title }}" loading="lazy"></div>
+        {% else %}
         <div class="ai">{{ a.icon or '★' }}</div>
+        {% endif %}
         <div class="at">{{ a.title }}</div>
         <div class="ao">{{ a.org }}</div>
         <div class="ad">{{ a.description | md }}</div>
@@ -381,6 +387,7 @@ footer{padding:2rem 0;display:flex;justify-content:space-between;align-items:fle
   <footer>
     <div class="fl">
       <p><strong>{{ p.name }}</strong></p>
+      <p>{{ h.title }} · {{ h.affiliation[0] if h.affiliation else '' }}</p>
       {% for l in p.footer.lines %}
       <p>{{ l }}</p>
       {% endfor %}
