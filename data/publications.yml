@@ -24,6 +24,32 @@ hide_dois: []
 # --- entries below ---
 entries:
 
+- authors: "Sharma, V.; Baligah, H.U.; Shah, T.I.; Shafai, S.S.; Bashir, O. et al."
+  title: "Topographic and Climatic Determinants of Soil Organic Carbon Across Landscapes: A Meta-Analysis."
+  year: 2026
+  venue: "Land Degradation and Development, 37(17), 12023–12040. Wiley."
+  status: published
+  domain: soil
+  badge: Q1
+  doi: 10.1002/ldr.70880
+
+- authors: "Zahra, M.; Lone, F.A.; Bashir, O.; Shah, T.I.; Attar, M.I.; … Shafai, S.S. et al."
+  title: "Terrain Attributes and Seasonal Sentinel-2 Covariates for Machine Learning-Based Digital Mapping of Soil Organic Carbon."
+  year: 2026
+  venue: "Scientific Reports, 16(1), 38683. Nature."
+  status: published
+  domain: soil
+  badge: Q1
+  doi: 10.1038/s41598-026-66839-w
+
+- authors: "Yangzom, P.; Baligah, H.U.; Imtiyaz, I.; Bashir, O.; Shah, T.I.; … Shafai, S.S. et al."
+  title: "Modeling Soil Erosion Risk in the Kashmir Valley, India: Spatiotemporal Dynamics and Future Projections."
+  year: 2026
+  venue: "Next Sustainability, 8, 100583. Elsevier."
+  status: published
+  domain: soil
+  doi: 10.1016/j.nxsust.2026.100583
+
 - authors: "Shafai, S.S.; Kumar, S."
   title: "PolInSAR Coherence and Entropy-Based Hybrid Decomposition Model."
   year: 2020
@@ -53,6 +79,7 @@ entries:
   title: "Polarimetric Interferometric SAR: Techniques and Applications."
   year: 2023
   venue: "Book Chapter · Spaceborne SAR Remote Sensing. CRC Press."
+  doi: 10.1201/9781003204466-3
   status: published
   domain: sar
   badge: Book
@@ -172,5 +199,6 @@ entries:
   title: "Change Detection of LULC of Sardar Sarovar Command Area Using ArcGIS."
   year: 2019
   venue: "Smart Technologies for Energy, Environment and Sustainable Development (ICSTEESD 2018), pp. 185–193. Springer."
+  doi: 10.1007/978-981-13-6148-7_20
   status: published
   domain: lulc

@@ -17,5 +17,9 @@ body:
     validations: { required: true }
   - type: input
     attributes: { label: "End", description: "Leave empty for Present" }
+  - type: input
+    attributes: { label: "Previous role that ends", description: "Optional. Part of the title of a current (Present) job that this one replaces, e.g. Research Scientist. Its end date is set for you.", placeholder: "Research Scientist" }
+  - type: input
+    attributes: { label: "Previous role end date", description: "Optional. Defaults to the start date above.", placeholder: "Oct 2026" }
   - type: textarea
     attributes: { label: "Highlights", description: "One bullet per line. **bold** works.", placeholder: "**SAR biomass mapping:** led the national-scale ..." }

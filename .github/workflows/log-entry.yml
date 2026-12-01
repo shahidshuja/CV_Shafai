@@ -5,7 +5,7 @@ name: Log a new CV entry
 
 on:
   issues:
-    types: [opened]
+    types: [opened, edited]
 
 permissions:
   contents: write
@@ -15,9 +15,15 @@ permissions:
 
 jobs:
   log:
+    # Owner only, open issues only, and only issues made with one of the "Log a new ..." forms
+    # (recognised by title prefix or by the form's headings, in case the title was changed).
     if: >-
       github.event.issue.user.login == github.repository_owner &&
-      startsWith(github.event.issue.title, '[log ')
+      github.event.issue.state == 'open' &&
+      (startsWith(github.event.issue.title, '[log ') ||
+       contains(github.event.issue.body, '### Role / title') ||
+       contains(github.event.issue.body, '### Award / title') ||
+       (contains(github.event.issue.body, '### Authors') && contains(github.event.issue.body, '### Venue')))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -50,8 +56,11 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           FILE: ${{ steps.add.outputs.file }}
           ENTRY: ${{ steps.add.outputs.entry }}
+          ENDED: ${{ steps.add.outputs.ended }}
         run: |
-          printf 'Added to `%s` and the site is redeploying (a few minutes).\n\n```yaml\n%s\n```\n\nTo change it later, edit that file.\n' "$FILE" "$ENTRY" > comment.md
+          printf 'Added to `%s` and the site is redeploying (a few minutes).\n\n```yaml\n%s\n```\n' "$FILE" "$ENTRY" > comment.md
+          if [ -n "$ENDED" ]; then printf '\nAlso set an end date on your previous role: %s\n' "$ENDED" >> comment.md; fi
+          printf '\nTo change it later, edit that file.\n' >> comment.md
           gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --comment "$(cat comment.md)"
       - name: Report a problem
         if: failure()

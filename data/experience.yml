@@ -5,6 +5,16 @@
 #   bullets: **bold** and [links](https://...) work
 # --- entries below (newest first) ---
 
+- role: Research Associate
+  org: UAE University, Abu Dhabi
+  dates: Nov 2026 – Present
+  bullets:
+  - Leads remote sensing and Geo-AI research for coastal and inland water quality, bathymetry and soil salinity, combining physics-based models with machine learning.
+  - Developing remote sensing and Geo-AI workflows to retrieve and monitor water quality parameters (chlorophyll-a, turbidity, TSM, CDOM) from multispectral and hyperspectral satellite data.
+  - Building physics-guided machine learning models coupled with radiative transfer simulations for efficient, physically consistent inversion of water quality parameters.
+  - Deriving satellite-based bathymetry by combining optical remote sensing with Geo-AI models for shallow coastal and inland waters.
+  - Mapping and monitoring soil salinity with NISAR L-band SAR, integrating dielectric mixing models and radiative transfer (scattering) models for physically grounded retrieval.
+
 - role: "Research Scientist — Geo-AI & Remote Sensing"
   org: "SKUAST-K, J&K, India"
   dates: "2023 – Present"
