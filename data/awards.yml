@@ -1,0 +1,26 @@
+# Awards & recognition. Or open a "Log a new award" issue on GitHub.
+# --- entries below (newest first) ---
+
+- title: "NASA SnowEx Program"
+  icon: "🛰"
+  org: "University of Wyoming, USA"
+  description: "Competitively selected for NASA's multi-agency airborne snow campaign — one of the world's most prestigious cryosphere field research programmes, focused on advancing SAR and LiDAR-based SWE retrieval."
+  year: "2023"
+
+- title: "Geospatial Startup Expert Group Coordinator"
+  icon: "◈"
+  org: "FOSSEE-GIS, IIT Bombay · North India"
+  description: "Appointed by the national open-source geospatial education initiative — recognising leadership in geospatial innovation and startup ecosystem development across North India."
+  year: "2025"
+
+- title: "MSc Scholarship — ISRO"
+  icon: "◎"
+  org: "ITC, University of Twente, Netherlands"
+  description: "Competitive merit award for top candidates in geospatial sciences — covering full MSc at the world's leading applied remote sensing institution."
+  year: "2018 – 2020"
+
+- title: "Best Research Paper Award"
+  icon: "★"
+  org: "Institute of Scholars"
+  description: "Recognised for research on SAR data processing and technique development."
+  year: "2021"

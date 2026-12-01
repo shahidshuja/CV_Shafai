@@ -1,0 +1,176 @@
+# Your publication list. The page sorts it by year (newest first) and counts
+# everything (totals, charts, filter buttons) from this file, so you never edit numbers.
+#
+# Fields
+#   authors, title, year, venue   plain text
+#   status:  published | in_press | under_review
+#   domain:  sar | soil | lulc | bio | water | cryo | other   (drives the "by domain" chart)
+#   badge:   optional extra label shown in green, e.g. Q1, IEEE, Book
+#   lead:    true if you are first / sole author (adds the star and "Lead" badge)
+#   doi:     optional, e.g. 10.1029/2020EA001234 . Adding it makes the title a link and
+#            lets the weekly OpenAlex job attach citation counts to the right paper.
+#   venue_short: optional short name used in the "Under review" counter (e.g. RSE)
+#
+# Automatic part: a weekly job reads every paper linked to your ORCID on OpenAlex
+# (data/openalex_works.yml). Papers already listed here get their citation count and
+# DOI filled in. Papers that are NOT listed here are added to the page automatically
+# as "Published". When an "in_press" or "under_review" paper below shows up on
+# OpenAlex as a journal article, it moves to "Published" by itself.
+#
+# If OpenAlex wrongly attributes a paper to you, put its DOI under hide_dois.
+
+hide_dois: []
+
+# --- entries below ---
+entries:
+
+- authors: "Shafai, S.S.; Kumar, S."
+  title: "PolInSAR Coherence and Entropy-Based Hybrid Decomposition Model."
+  year: 2020
+  venue: "Earth and Space Science, 7(10). Wiley/AGU."
+  status: published
+  domain: sar
+  badge: Q1
+  lead: true
+
+- authors: "Shafai, S.S. et al."
+  title: "Evaluating POA Compensation on PolInSAR Coherence for L- and S-Band Airborne SAR Data."
+  year: 2021
+  venue: "IEEE InGARSS 2021 Proceedings, pp. 356–359."
+  status: published
+  domain: sar
+  badge: IEEE
+
+- authors: "Mukhopadhyay, R.; Kumar, S.; … [Ground-truth: S.S. Shafai]"
+  title: "Aboveground Biomass from PolSAR and PolInSAR Using Regression-Based Modelling."
+  year: 2021
+  venue: "Geocarto International, 37(14), 4181–4207."
+  status: published
+  domain: sar
+  badge: Q1
+
+- authors: "Shafai, S.S. et al."
+  title: "Polarimetric Interferometric SAR: Techniques and Applications."
+  year: 2023
+  venue: "Book Chapter · Spaceborne SAR Remote Sensing. CRC Press."
+  status: published
+  domain: sar
+  badge: Book
+
+- authors: "Bashir, O.; Bangroo, S.A.; … Shafai, S. et al."
+  title: "Spatiotemporal LULC Changes in NW Himalayan Region Using Markov Chain Analysis."
+  year: 2022
+  venue: "Land, 11, 2276. MDPI."
+  status: published
+  domain: lulc
+  badge: Q1
+
+- authors: "Murtaza, K.O.; Shafai, S. et al."
+  title: "Spatio-Temporal Urban Land System Changes and Land Surface Temperature in Srinagar City Using GEE."
+  year: 2023
+  venue: "Environmental Science and Pollution Research, 30(49), 107281–107295. Springer."
+  status: published
+  domain: lulc
+  badge: Q1
+
+- authors: "Ewane, E.B.; Mohan, M.; … Shafai, S.S. [contributing]"
+  title: "Climate-Change-Driven Droughts and Tree Mortality: UAV-Derived Early Warning Metrics."
+  year: 2023
+  venue: "Remote Sensing, 15(10), 2627. MDPI."
+  status: published
+  domain: bio
+  badge: Q1
+
+- authors: "Bashir, O.; Bangroo, S.A.; Shafai, S.S. et al."
+  title: "Geostatistical Modelling for Soil Nitrogen & Phosphorus Under Various Land Uses of NW Himalayas."
+  year: 2024
+  venue: "Ecological Informatics, 80, 102520. Elsevier."
+  status: published
+  domain: soil
+  badge: Q1
+
+- authors: "Bashir, O.; Bangroo, S.A.; Shafai, S.S. et al."
+  title: "Unlocking Soil Potassium: Geostatistical Approaches for Spatial Variations in NW Himalayas."
+  year: 2024
+  venue: "Ecological Informatics, 81, 102592. Elsevier."
+  status: published
+  domain: soil
+  badge: Q1
+
+- authors: "Bashir, O.; Bangroo, S.A.; Shafai, S.S. et al."
+  title: "Mathematical vs. ML Models for Particle Size Distribution in Fragile Soils of NW Himalayas."
+  year: 2024
+  venue: "Journal of Soils and Sediments, 24(6), 2294–2308. Springer."
+  status: published
+  domain: soil
+  badge: Q1
+
+- authors: "Bangroo, S.A.; … Shafai, S. et al."
+  title: "Topographic Impacts on Soil Texture in Mountainous Forest Landscape of Kashmir."
+  year: 2024
+  venue: "SKUAST Journal of Research, 26(3), 456–460."
+  status: published
+  domain: soil
+
+- authors: "Bashir, O.; Bangroo, S.A.; … Shafai, S. et al."
+  title: "Soil Bulk Density Estimation by a Novel Pedotransfer Function for Hilly Terrains."
+  year: 2025
+  venue: "Earth Systems and Environment, 9(3), 1615–1633. Springer."
+  status: published
+  domain: soil
+  badge: Q1
+
+- authors: "Yusuf, S.; Shafai, S.S. et al."
+  title: "Water Conservation for Irrigation in Hilly Areas."
+  year: 2017
+  venue: "International Journal of Research Science and Management, 4(8), 5–8."
+  status: published
+  domain: water
+
+- authors: "Benipal, A.; Kundu, K.; Barnwal, R.P.; Shafai, S.S."
+  title: "Integrating Satellite Data and ML for Estimating Rice Straw Biomass and Emissions in Punjab."
+  year: 2026
+  venue: "Aerosol and Air Quality Research."
+  status: in_press
+  domain: bio
+
+- authors: "Benipal, A.; Shafai, S.S. et al."
+  title: "Multi-Sensor Satellite Analysis of Crop Residue Burning and Atmospheric Impact on Delhi Region."
+  year: 2026
+  venue: "Chilean Journal of Agricultural Research."
+  status: in_press
+  domain: bio
+
+- authors: "Shafai, S.S."
+  title: "Remodelling the Water Cloud Model for Apple Orchard Canopies: Dual-Pathway Calibration from SAR Backscatter and Optical Indices Using Sentinel-1 Time-Series."
+  year: 2026
+  venue: "Remote Sensing of Environment (RSE)."
+  venue_short: RSE
+  status: under_review
+  domain: sar
+  lead: true
+
+- authors: "Shafai, S.S."
+  title: "Cloud-Proof Vegetation Health Monitoring Using an Optically-Calibrated SAR Dielectric Inversion Framework."
+  year: 2026
+  venue: "Remote Sensing of Environment (RSE)."
+  venue_short: RSE
+  status: under_review
+  domain: sar
+  lead: true
+
+- authors: "Shafai, S.S."
+  title: "On Solving Scattering Ambiguity — PolInSAR Hybrid Decomposition Model."
+  year: 2026
+  venue: "ISPRS Journal of Photogrammetry and Remote Sensing."
+  venue_short: ISPRS
+  status: under_review
+  domain: sar
+  lead: true
+
+- authors: "Mishra, N.; Kumar, S.; Kumar, M.; Shafai, S.S."
+  title: "Change Detection of LULC of Sardar Sarovar Command Area Using ArcGIS."
+  year: 2019
+  venue: "Smart Technologies for Energy, Environment and Sustainable Development (ICSTEESD 2018), pp. 185–193. Springer."
+  status: published
+  domain: lulc
