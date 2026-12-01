@@ -13,7 +13,6 @@ body:
     label: Roles to end
     options:
     - label: Research Associate · UAE University, Abu Dhabi
-    - label: Research Scientist — Geo-AI & Remote Sensing · SKUAST-K, J&K, India
     - label: Founder — Farm2i (FarmHealth Tech Pvt Ltd) · Precision AgriTech Startup · Srinagar, J&K · farm2i.com
     - label: Geospatial Startup Expert Group Coordinator · FOSSEE-GIS, IIT Bombay · North India
 - type: input
