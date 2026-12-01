@@ -116,8 +116,9 @@ footer{padding:2rem 0;display:flex;justify-content:space-between;align-items:fle
 .ptit a{color:inherit}
 .ptit a:hover{color:var(--accent)}
 .pcite{font-family:var(--mono);color:var(--text3);margin-left:6px;font-size:10px}
-.aimg{height:110px;margin:-16px -16px 12px;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:var(--bg3)}
-.aimg img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.aimg{width:126px;height:84px;border-radius:50%;overflow:hidden;background:var(--bg3);border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.aimg img{width:100%;height:100%;object-fit:cover}
+.aimg span{font-size:24px}
 .pb.au{background:var(--bg3);color:var(--text3);border:0.5px solid var(--border2)}
 @media print{
   nav{display:none}
@@ -354,11 +355,7 @@ footer{padding:2rem 0;display:flex;justify-content:space-between;align-items:fle
     <div class="ag">
       {% for a in awards %}
       <div class="ac">
-        {% if a.image %}
-        <div class="aimg"><img src="{{ a.image }}" alt="{{ a.image_alt or a.title }}" loading="lazy"></div>
-        {% else %}
-        <div class="ai">{{ a.icon or '★' }}</div>
-        {% endif %}
+        <div class="aimg">{% if a.image %}<img src="{{ a.image }}" alt="{{ a.image_alt or a.title }}" loading="lazy">{% else %}<span>{{ a.icon or '★' }}</span>{% endif %}</div>
         <div class="at">{{ a.title }}</div>
         <div class="ao">{{ a.org }}</div>
         <div class="ad">{{ a.description | md }}</div>
