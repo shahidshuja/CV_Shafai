@@ -9,7 +9,7 @@ apps:
   - name: "Glacial Velocity Radar"
     badge: "SAR · Sentinel-1"
     color: teal
-    image: "https://hcrl.uok.edu.in/Files/1762a728-3f12-460a-b00c-1476fcadd6c8/Custom/glc-VEL_sen.jpg"
+    image: "assets/gee/velocity.jpg"
     image_alt: "Glacial Velocity Radar app preview"
     description: "SAR offset-tracking based glacial surface velocity mapping across the Himalayan cryosphere. Near-real-time monitoring using Sentinel-1 time-series — supports GLOF early warning and glacier dynamics research."
     tags: ["Sentinel-1 SAR", "SAR offset tracking", "Cryosphere"]
@@ -18,7 +18,7 @@ apps:
   - name: "Glacial Albedo Monitor"
     badge: "Landsat · MODIS"
     color: accent
-    image: "https://hcrl.uok.edu.in/Files/1762a728-3f12-460a-b00c-1476fcadd6c8/Custom/Earth_s_albedo_pillars.png"
+    image: "assets/gee/albedo.jpg"
     image_alt: "Glacial Albedo app preview"
     description: "Multi-temporal surface albedo assessment of Himalayan glaciers using Landsat and MODIS composites. Tracks albedo decline trends as a proxy for glacial melt acceleration and dust/black-carbon deposition."
     tags: ["Landsat", "MODIS", "Surface albedo"]
@@ -27,7 +27,7 @@ apps:
   - name: "Land Surface Temperature (LST)"
     badge: "Landsat-8 Thermal"
     color: red
-    image: "https://hcrl.uok.edu.in/Files/1762a728-3f12-460a-b00c-1476fcadd6c8/Custom/glc-VEL.jpg"
+    image: "assets/gee/lst.jpg"
     image_alt: "Land Surface Temperature app preview"
     description: "Urban heat island analysis and LST mapping for Srinagar and Kashmir Valley using Landsat-8 TIRS thermal bands. Supports urban planning, climate adaptation, and SUHI research across J&K."
     tags: ["Landsat-8 TIRS", "Urban heat island", "SEBAL"]
@@ -36,9 +36,8 @@ apps:
   - name: "LULC Mapper"
     badge: "Sentinel-1/2 · ML"
     color: green
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Sentinel-2_satellite_image_of_Kashmir_valley.jpg/640px-Sentinel-2_satellite_image_of_Kashmir_valley.jpg"
-    image_alt: "Sentinel-2 satellite image of Kashmir Valley for LULC mapping"
-    fallback: { icon: "🛰", text: "S1 · S2 · RF Classifier" }
+    image: "assets/gee/lulc.jpg"
+    image_alt: "LULC Mapper app preview"
     description: "Multi-temporal LULC change detection and classification using fused Sentinel-1 SAR and Sentinel-2 optical imagery with Random Forest classifier. Operational tool for J&K government land-use monitoring."
     tags: ["Random Forest", "SAR-optical fusion", "LULC"]
     url: "https://ee-shahidshafai.projects.earthengine.app/view/lulcmap"
