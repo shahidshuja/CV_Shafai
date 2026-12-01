@@ -1,7 +1,7 @@
-# When you open a "Log a new ..." issue (Issues tab > New issue), this adds the
-# entry to the right data file, closes the issue and redeploys the site.
-# Only issues opened by the repository owner are processed.
-name: Log a new CV entry
+# When you submit one of the CV forms (Issues > New issue), this applies it to the
+# data files, refreshes the forms, closes the issue with a summary and redeploys.
+# Only issues opened by the repository owner are processed; other issues are ignored.
+name: Apply a CV form
 
 on:
   issues:
@@ -14,18 +14,11 @@ permissions:
   id-token: write
 
 jobs:
-  log:
-    # Owner only, open issues only, and only issues made with one of the "Log a new ..." forms
-    # (recognised by title prefix or by the form's headings, in case the title was changed).
-    if: >-
-      github.event.issue.user.login == github.repository_owner &&
-      github.event.issue.state == 'open' &&
-      (startsWith(github.event.issue.title, '[log ') ||
-       contains(github.event.issue.body, '### Role / title') ||
-       contains(github.event.issue.body, '### Award / title') ||
-       contains(github.event.issue.body, '### Roles to end') ||
-       (contains(github.event.issue.body, '### Authors') && contains(github.event.issue.body, '### Venue')))
+  apply:
+    if: github.event.issue.user.login == github.repository_owner && github.event.issue.state == 'open'
     runs-on: ubuntu-latest
+    outputs:
+      handled: ${{ steps.apply.outputs.handled }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,48 +26,52 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - id: add
-        name: Add entry to data file
+      - id: apply
+        name: Apply the form
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
         run: python scripts/log_entry.py
-      - name: Refresh the job forms' list of current roles
+      - name: Refresh the forms
+        if: steps.apply.outputs.handled == 'true'
         run: python scripts/sync_forms.py
       - name: Check the page still builds
+        if: steps.apply.outputs.handled == 'true'
         run: python scripts/build.py --out _site
       - name: Commit
+        if: steps.apply.outputs.handled == 'true'
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ .github/ISSUE_TEMPLATE/
-          git commit -m "Log new CV entry from issue #${ISSUE_NUMBER}"
+          git add data/ assets/ .github/ISSUE_TEMPLATE/
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Update CV from issue #${ISSUE_NUMBER}"
           git pull --rebase && git push
       - name: Close the issue
+        if: steps.apply.outputs.handled == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-          FILE: ${{ steps.add.outputs.file }}
-          ENTRY: ${{ steps.add.outputs.entry }}
-          ENDED: ${{ steps.add.outputs.ended }}
+          SUMMARY: ${{ steps.apply.outputs.summary }}
         run: |
-          printf 'Added to `%s` and the site is redeploying (a few minutes).\n\n```yaml\n%s\n```\n' "$FILE" "$ENTRY" > comment.md
-          if [ -n "$ENDED" ]; then printf '\nEnded: %s\n' "$ENDED" >> comment.md; fi
-          printf '\nTo change it later, edit that file.\n' >> comment.md
+          printf 'Done. The site is redeploying (a few minutes).\n\n%s\n' "$SUMMARY" > comment.md
           gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --comment "$(cat comment.md)"
-      - name: Report a problem
-        if: failure()
+      - name: Explain what went wrong
+        if: failure() && steps.apply.outputs.handled == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ERROR: ${{ steps.apply.outputs.error }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" \
-            --body "Could not add this entry automatically. Details: $RUN_URL . You can open a new issue with the form fixed, or add the entry to the data file by hand."
+          printf 'Could not apply this form: %s\n\nEdit this issue to fix it (the bot tries again on every edit), or see the details: %s\n' \
+            "${ERROR:-an unexpected error}" "$RUN_URL" > comment.md
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file comment.md
 
   deploy:
-    needs: log
+    needs: apply
+    if: needs.apply.outputs.handled == 'true'
     uses: ./.github/workflows/deploy.yml
