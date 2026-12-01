@@ -1,5 +1,5 @@
-- { name: "Dr. Mohamed Hamouda", position: "Professor, UAE University", email: "m.hamouda@uaeu.ac.ae" }
-- { name: "Dr. Shashi Kumar", position: "Senior Scientist, IIRS-ISRO", email: "Shashi@iirs.gov.in" }
-- { name: "Dr. R.K. Setia", position: "Senior Scientist, PRSC", email: "rksetia@prsc.gov.in" }
-- { name: "Dr. Anurag Kulshrestha", position: "InSAR Analytics Engineer, ICEYE", email: "anurag.kulshrestha@iceye.com" }
-- { name: "Dr. Shabir A. Bangroo", position: "Professor, Soil Science Division, SKUAST-K", email: "shabir@skuastkashmir.ac.in" }
+- {name: "Dr. Mohamed Hamouda", position: "Professor, UAE University", email: "m.hamouda@uaeu.ac.ae"}
+- {name: "Dr. Shashi Kumar", position: "Senior Scientist, IIRS-ISRO", email: "Shashi@iirs.gov.in"}
+- {name: "Dr. R.K. Setia", position: "Senior Scientist, PRSC", email: "rksetia@prsc.gov.in"}
+- {name: "Dr. Anurag Kulshrestha", position: "InSAR Analytics Engineer, ICEYE", email: "anurag.kulshrestha@iceye.com"}
+- {name: "Dr. Shabir A. Bangroo", position: "Professor, Soil Science Division, SKUAST-K", email: "shabir@skuastkashmir.ac.in"}

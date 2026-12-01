@@ -9,27 +9,27 @@ name: "(Ir.) Shahid S. Shafai"
 headline: auto
 title: "Research Scientist · Remote Sensing & Geo-AI"
 affiliation:
-  - "Remote Sensing and Geoinformatics Lab, SKUAST-K"
-  - "Shalimar – 190025, Jammu & Kashmir, India"
+- "Remote Sensing and Geoinformatics Lab, SKUAST-K"
+- "Shalimar – 190025, Jammu & Kashmir, India"
 affiliation_note: "Primary role"
 
 # Coloured badges under your name. color: accent | green | amber | purple | teal | red
 roles:
-  - text: "Geospatial Startup Group Coordinator (North India) · FOSSEE-GIS, IIT Bombay"
-    color: accent
-  - text: "Head & Senior Consultant · Geoinformatics Domain · FarmHealth Tech Pvt Ltd"
-    color: green
-  - text: "Founder — Farm2i"
-    color: amber
-    link: { label: "www.farm2i.com", url: "http://www.farm2i.com" }
+- text: "Geospatial Startup Group Coordinator (North India) · FOSSEE-GIS, IIT Bombay"
+  color: accent
+- text: "Head & Senior Consultant · Geoinformatics Domain · FarmHealth Tech Pvt Ltd"
+  color: green
+- text: "Founder — Farm2i"
+  color: amber
+  link: {label: "www.farm2i.com", url: "http://www.farm2i.com"}
 
 email: "shahidshafai@gmail.com"
 contacts:
-  - { label: "✉ shahidshafai@gmail.com", url: "mailto:shahidshafai@gmail.com" }
-  - { label: "✉ shafai@skuastkashmir.ac.in", url: "mailto:shafai@skuastkashmir.ac.in" }
-  - { label: "☎ +91-9758083252" }
-  - { label: "⇗ github.com/shahidshuja", url: "https://github.com/shahidshuja" }
-  - { label: "⇗ farm2i.com", url: "http://www.farm2i.com" }
+- {label: "✉ shahidshafai@gmail.com", url: "mailto:shahidshafai@gmail.com"}
+- {label: "✉ shafai@skuastkashmir.ac.in", url: "mailto:shafai@skuastkashmir.ac.in"}
+- {label: "☎ +91-9758083252"}
+- {label: "⇗ github.com/shahidshuja", url: "https://github.com/shahidshuja"}
+- {label: "⇗ farm2i.com", url: "http://www.farm2i.com"}
 
 orcid: "0000-0002-7118-480X"
 
@@ -60,8 +60,8 @@ summary: >-
 footer:
   # The first footer line is your headline; these lines follow it.
   lines:
-    - "Founder, Farm2i"
+  - "Founder, Farm2i"
   links:
-    - { label: "github.com/shahidshuja", url: "https://github.com/shahidshuja" }
-    - { label: "shahidshafai@gmail.com", url: "mailto:shahidshafai@gmail.com" }
-    - { label: "farm2i.com", url: "http://www.farm2i.com" }
+  - {label: "github.com/shahidshuja", url: "https://github.com/shahidshuja"}
+  - {label: "shahidshafai@gmail.com", url: "mailto:shahidshafai@gmail.com"}
+  - {label: "farm2i.com", url: "http://www.farm2i.com"}

@@ -1,6 +1,6 @@
 # Professional experience, shown in this order (top of the list = top of the page).
 # To add a job: copy a block, paste it under the marker line, and edit it.
-# Or open a "Log a new job" issue on GitHub and it is added here for you.
+# Or use the "Add a job or role" form (Issues > New issue) and it is added here for you.
 #   dates:   any text, e.g. "2023 – Present" or "Nov 2021 – Feb 2023"
 #   bullets: **bold** and [links](https://...) work
 #   headline / affiliation: optional; how this job appears under your name while it is
@@ -22,55 +22,55 @@
   dates: "2023 – Present"
   headline: "Research Scientist · Remote Sensing & Geo-AI"
   affiliation:
-    - "Remote Sensing and Geoinformatics Lab, SKUAST-K"
-    - "Shalimar – 190025, Jammu & Kashmir, India"
+  - "Remote Sensing and Geoinformatics Lab, SKUAST-K"
+  - "Shalimar – 190025, Jammu & Kashmir, India"
   bullets:
-    - "**Digital Soil Mapping:** multi-temporal satellite observations, auxiliary data and field observations transformed into digital soil parameter maps using ML modelling."
-    - "**UAV-Based Nutrient Mapping:** using high-resolution multispectral observations for modelling nutrient dynamics of apple crop."
-    - "**AGB Modelling:** developed algorithm that leverages remote sensing data, radiative transfer modelling and AI for effective biomass retrievals."
-    - "**Crop-type Mapping:** using time-series spectral indices and ML to categorise and map vegetation in North-Western Himalayas."
-    - "**Soil Erosion Modelling and Future Prediction:** integrated IPCC climate data and land use modelling for predicting future soil erosion scenarios within Himalayan region."
-    - "**Site Suitability Mapping:** generated high-resolution site suitability map of paddy, apple and pear crop for Kashmir Valley."
-    - "**Geo-AI Classifier:** multi-temporal LULC change detection and vegetation boundary mapping using Sentinel-1 SAR + Sentinel-2 optical fusion — scalable to alpine forest-scrub ecotone classification."
-    - "**5 GEE web applications:** designed, built, and deployed for near-real-time environmental monitoring — integrating Sentinel-1/2, Landsat, and MODIS for government operational use."
-    - "**Drought Dynamics and ET Modelling:** SEBAL/METRIC ET estimation on Landsat-8 thermal imagery; SPI/NDVI anomaly drought monitoring time-series across J&K."
-    - "**Water Quality Mapping — Dal Lake, Kashmir:** field acquisition campaigns; in-situ sampling of turbidity, Secchi depth, Chl-a, TSS; ML-based water quality retrieval (RF, XGBoost) from Sentinel-2 / Landsat."
-    - "**Teaching Assistant — Remote Sensing & GIS:** delivered course instruction at the Remote Sensing and Geoinformatics Lab (RSGL), SKUAST-K, to MSc and PhD students across multiple disciplines — covering satellite data processing, GEE workflows, and applied spatial analysis for agro-environmental research."
-    - "**Additional:** Contributed to 3 funded national/international research proposals; delivered technical capacity-building workshops for government stakeholders and postgraduate researchers."
+  - "**Digital Soil Mapping:** multi-temporal satellite observations, auxiliary data and field observations transformed into digital soil parameter maps using ML modelling."
+  - "**UAV-Based Nutrient Mapping:** using high-resolution multispectral observations for modelling nutrient dynamics of apple crop."
+  - "**AGB Modelling:** developed algorithm that leverages remote sensing data, radiative transfer modelling and AI for effective biomass retrievals."
+  - "**Crop-type Mapping:** using time-series spectral indices and ML to categorise and map vegetation in North-Western Himalayas."
+  - "**Soil Erosion Modelling and Future Prediction:** integrated IPCC climate data and land use modelling for predicting future soil erosion scenarios within Himalayan region."
+  - "**Site Suitability Mapping:** generated high-resolution site suitability map of paddy, apple and pear crop for Kashmir Valley."
+  - "**Geo-AI Classifier:** multi-temporal LULC change detection and vegetation boundary mapping using Sentinel-1 SAR + Sentinel-2 optical fusion — scalable to alpine forest-scrub ecotone classification."
+  - "**5 GEE web applications:** designed, built, and deployed for near-real-time environmental monitoring — integrating Sentinel-1/2, Landsat, and MODIS for government operational use."
+  - "**Drought Dynamics and ET Modelling:** SEBAL/METRIC ET estimation on Landsat-8 thermal imagery; SPI/NDVI anomaly drought monitoring time-series across J&K."
+  - "**Water Quality Mapping — Dal Lake, Kashmir:** field acquisition campaigns; in-situ sampling of turbidity, Secchi depth, Chl-a, TSS; ML-based water quality retrieval (RF, XGBoost) from Sentinel-2 / Landsat."
+  - "**Teaching Assistant — Remote Sensing & GIS:** delivered course instruction at the Remote Sensing and Geoinformatics Lab (RSGL), SKUAST-K, to MSc and PhD students across multiple disciplines — covering satellite data processing, GEE workflows, and applied spatial analysis for agro-environmental research."
+  - "**Additional:** Contributed to 3 funded national/international research proposals; delivered technical capacity-building workshops for government stakeholders and postgraduate researchers."
 
 - role: "Founder — Farm2i (FarmHealth Tech Pvt Ltd)"
   org: "Precision AgriTech Startup · Srinagar, J&K · [farm2i.com](http://www.farm2i.com)"
   dates: "2024 – Present"
   bullets:
-    - "Built and commercialised satellite/AI-based horticulture advisory tools for smallholder farmers and government agencies across Kashmir — 10,000-farmer implementation plan."
-    - "Farm2i positioned as the world's first SAR+AI Farm Management System for perennial horticulture under Himalayan agro-climatic conditions."
-    - "Knowledge Partner with Deloitte on the Development of Agriculture Transformation Plan 2026."
+  - "Built and commercialised satellite/AI-based horticulture advisory tools for smallholder farmers and government agencies across Kashmir — 10,000-farmer implementation plan."
+  - "Farm2i positioned as the world's first SAR+AI Farm Management System for perennial horticulture under Himalayan agro-climatic conditions."
+  - "Knowledge Partner with Deloitte on the Development of Agriculture Transformation Plan 2026."
 
 - role: "Geospatial Startup Expert Group Coordinator"
   org: "FOSSEE-GIS, IIT Bombay · North India"
   dates: "2025 – Present"
   bullets:
-    - "Appointed by the national open-source geospatial education initiative — recognising leadership in geospatial innovation and startup ecosystem development across North India."
+  - "Appointed by the national open-source geospatial education initiative — recognising leadership in geospatial innovation and startup ecosystem development across North India."
 
 - role: "Junior Research Fellow & Co-Principal Investigator"
   org: "Himalayan Cryosphere Research Lab, J&K, India"
   dates: "Nov 2021 – Feb 2023"
   bullets:
-    - "**SAR-based SWE retrieval:** developed hybrid physics-informed ML models combining Radiative Transfer Modelling (RTM) with an ML correction layer for wet snow regimes."
-    - "Glacial albedo mapping using multi-temporal composites; glacial velocity via SAR offset tracking; GLOF risk zone characterisation."
-    - "Competitively selected for **NASA SnowEx Program** (University of Wyoming) — multi-agency airborne SAR/LiDAR snow campaign, one of the world's most prestigious cryosphere field research programmes."
-    - "**Co-PI:** managed funding agency reporting, coordinated extensive field campaigns across remote high-altitude Himalayan sites, supervised junior researchers."
+  - "**SAR-based SWE retrieval:** developed hybrid physics-informed ML models combining Radiative Transfer Modelling (RTM) with an ML correction layer for wet snow regimes."
+  - "Glacial albedo mapping using multi-temporal composites; glacial velocity via SAR offset tracking; GLOF risk zone characterisation."
+  - "Competitively selected for **NASA SnowEx Program** (University of Wyoming) — multi-agency airborne SAR/LiDAR snow campaign, one of the world's most prestigious cryosphere field research programmes."
+  - "**Co-PI:** managed funding agency reporting, coordinated extensive field campaigns across remote high-altitude Himalayan sites, supervised junior researchers."
 
 - role: "Microwave Remote Sensing Specialist"
   org: "Punjab Remote Sensing Centre (PRSC), Government of Punjab"
   dates: "Oct 2020 – Nov 2021"
   bullets:
-    - "Managed a team of 25 GIS associates in state-scale land resource and agriculture mapping — introduced protocols reducing deliverable error rates by ~40%."
-    - "Applied Sentinel-1 SAR for intercrop classification, burnt area monitoring, and irrigation modelling at state scale."
-    - "Direct stakeholder engagement with Government of Punjab planning and policy client departments."
+  - "Managed a team of 25 GIS associates in state-scale land resource and agriculture mapping — introduced protocols reducing deliverable error rates by ~40%."
+  - "Applied Sentinel-1 SAR for intercrop classification, burnt area monitoring, and irrigation modelling at state scale."
+  - "Direct stakeholder engagement with Government of Punjab planning and policy client departments."
 
 - role: "SAR Data Modelling & Algorithm Development"
   org: "Indian Institute of Remote Sensing (IIRS), ISRO, Dehradun"
   dates: "Space industry exposure"
   bullets:
-    - "Advanced SAR data modelling and algorithm development under senior ISRO scientists — national-scale EO infrastructure and space-grade SAR processing standards."
+  - "Advanced SAR data modelling and algorithm development under senior ISRO scientists — national-scale EO infrastructure and space-grade SAR processing standards."

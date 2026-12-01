@@ -24,21 +24,36 @@ To run it now instead of waiting for Monday: **Actions** tab → *Update publica
 OpenAlex can count citations differently from Google Scholar. If you prefer to show your own
 numbers, set `source: manual` under `metrics:` in `data/profile.yml` and type them there.
 
-## Logging something new
+## Changing your CV
 
 ### Option 1: fill in a form (works from the GitHub phone app too)
 
-**Issues** tab → **New issue** → pick one:
+**Issues** tab → **New issue** → pick a form → fill it in → **Submit**. A bot applies it,
+closes the issue with a summary of what changed, and the site redeploys in a few minutes.
+If something is wrong with what you typed, the bot comments on the issue: edit the issue
+and it tries again. Only issues you open yourself are processed.
 
-| Form | Adds to |
-|---|---|
-| Log a new job or role | Experience (top of the list). Tick any current roles it replaces and give their end date. |
-| End a current role | Sets the end date on roles that still say Present |
-| Log a new publication | Publications (use it for in press / under review papers) |
-| Log a new award or recognition | Awards (top of the list) |
+| Form | What it does | What it asks |
+|---|---|---|
+| Add a job or role | New job at the top of Experience. Tick the current roles it replaces and they get an end date. | Role, organisation, start, end (empty = Present), roles that end + their end date, bullet points |
+| End a current role | Replaces "Present" with an end date | Roles to end (tick-boxes), end date |
+| Add a publication | New paper (use it for in press / under review; published ones also arrive via OpenAlex) | Authors, title, year, venue, status, domain, badge, DOI, lead author |
+| Add an award or recognition | New award card | Title, organisation, year, description, icon, picture |
+| Add a degree or course | New entry at the top of Education | Degree, school, dates, note (GPA...), details |
+| Add a referee | New referee card, first or last | Name, position, email |
+| Add an Earth Engine app | New app card | Name, badge, colour, description, tags, link, picture |
+| Add a skill | New tag in a skill group (or a new group) | Group, skill, level |
+| Remove entries | Deletes anything you tick, from every section | Tick-box list per section |
+| Edit an entry | Changes one field of any job, paper, award, degree, referee, app or skill | Entry, field, new value |
+| Edit profile, summary and page texts | Everything that isn't a list: name, research summary, contact lines, badges under your name, headline, career start, ORCID, citation numbers, footer, Earth Engine section texts | Pre-filled with what's on the site now; change what you need |
 
-Press **Submit**. A bot adds the entry to the data file, closes the issue with a summary, and the
-site redeploys. Only issues you open yourself are processed.
+**Pictures:** drag an image file into a form's *Picture* box. The bot saves it into the site.
+Award pictures (usually logos) are centred on a white card so the oval badge shows the whole logo.
+
+The lists inside the forms (your current roles, the entries you can remove or edit) and the
+pre-filled profile texts are regenerated automatically after every change, so they always match
+the site. To edit a sentence inside a long list of bullets, use *Edit an entry* with
+"Bullet points" (it replaces the list), or edit the data file directly (Option 2).
 
 ### Option 2: edit the data file on GitHub
 
@@ -93,7 +108,7 @@ it on OpenAlex.
 
 In text fields, `**bold**` and `[link text](https://...)` work.
 
-### Pictures
+### Pictures by hand
 
 Upload images to `assets/gee/` or `assets/awards/` (on GitHub: open the folder → **Add file →
 Upload files**), then point to them in `data/gee_apps.yml` (`image: "assets/gee/lst.jpg"`) or
@@ -108,8 +123,10 @@ data/                     your content (edit these)
 templates/index.html.j2   page design (same look as the original hand-written page)
 scripts/build.py          data + template → _site/index.html
 scripts/update_openalex.py  weekly OpenAlex / Crossref fetch
-scripts/log_entry.py      turns a "Log a new ..." issue into a data entry
-.github/workflows/        deploy on push · weekly update · issue forms
+scripts/log_entry.py      applies a submitted form to the data files
+scripts/sync_forms.py     regenerates the forms in .github/ISSUE_TEMPLATE from the data
+scripts/cvdata.py         where each section lives and how its entries are named
+.github/workflows/        deploy on push · weekly update · apply forms · refresh forms
 ```
 
 ## Preview locally (optional)

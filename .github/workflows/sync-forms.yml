@@ -1,11 +1,11 @@
-# When you edit data/experience.yml by hand, refresh the list of current roles
-# shown as tick-boxes in the "Log a new job" and "End a current role" forms.
-name: Refresh job forms
+# When you edit a data file by hand, refresh the CV forms (their lists of entries
+# and pre-filled profile texts) so they match the data.
+name: Refresh CV forms
 
 on:
   push:
     branches: [main]
-    paths: [data/experience.yml, scripts/sync_forms.py, scripts/roles.py]
+    paths: ["data/**", "scripts/sync_forms.py", "scripts/cvdata.py"]
   workflow_dispatch:
 
 permissions:
@@ -28,5 +28,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh job forms from data/experience.yml"
+          git commit -m "Refresh CV forms from the data files"
           git pull --rebase && git push

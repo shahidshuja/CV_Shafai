@@ -32,10 +32,12 @@ jobs:
         run: python scripts/update_openalex.py
       - name: Check the page still builds
         run: python scripts/build.py --out _site
+      - name: Refresh the CV forms (new papers appear in the remove / edit lists)
+        run: python scripts/sync_forms.py
       - id: commit
         name: Commit changes
         run: |
-          git add data/metrics.yml data/openalex_works.yml
+          git add data/metrics.yml data/openalex_works.yml .github/ISSUE_TEMPLATE/
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
