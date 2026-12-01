@@ -76,7 +76,6 @@ body:
     options:
     - label: Dr. Mohamed Hamouda · Professor, UAE University
     - label: Dr. Shashi Kumar · Senior Scientist, IIRS-ISRO
-    - label: Dr. R.K. Setia · Senior Scientist, PRSC
     - label: Dr. Anurag Kulshrestha · InSAR Analytics Engineer, ICEYE
     - label: Dr. Shabir A. Bangroo · Professor, Soil Science Division, SKUAST-K
 - type: checkboxes
