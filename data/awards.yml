@@ -1,19 +1,24 @@
 # Awards & recognition. Or open a "Log a new award" issue on GitHub.
+#   image: optional picture, shown in an oval badge instead of the icon (a 3:2 picture fits best), e.g. "assets/awards/snowex.jpg"
+#          (upload the picture into the assets/awards folder) or a full https:// link
 # --- entries below (newest first) ---
 
 - title: "NASA SnowEx Program"
+  image: "assets/awards/snowex.jpg"
   icon: "🛰"
   org: "University of Wyoming, USA"
   description: "Competitively selected for NASA's multi-agency airborne snow campaign — one of the world's most prestigious cryosphere field research programmes, focused on advancing SAR and LiDAR-based SWE retrieval."
   year: "2023"
 
 - title: "Geospatial Startup Expert Group Coordinator"
+  image: "assets/awards/fossee.jpg"
   icon: "◈"
   org: "FOSSEE-GIS, IIT Bombay · North India"
   description: "Appointed by the national open-source geospatial education initiative — recognising leadership in geospatial innovation and startup ecosystem development across North India."
   year: "2025"
 
 - title: "MSc Scholarship — ISRO"
+  image: "assets/awards/iirs-isro.jpg"
   icon: "◎"
   org: "ITC, University of Twente, Netherlands"
   description: "Competitive merit award for top candidates in geospatial sciences — covering full MSc at the world's leading applied remote sensing institution."

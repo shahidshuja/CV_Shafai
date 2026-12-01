@@ -32,7 +32,8 @@ numbers, set `source: manual` under `metrics:` in `data/profile.yml` and type th
 
 | Form | Adds to |
 |---|---|
-| Log a new job or role | Experience (top of the list) |
+| Log a new job or role | Experience (top of the list). Tick any current roles it replaces and give their end date. |
+| End a current role | Sets the end date on roles that still say Present |
 | Log a new publication | Publications (use it for in press / under review papers) |
 | Log a new award or recognition | Awards (top of the list) |
 
@@ -65,7 +66,13 @@ Open the file, click the ✏️ pencil, copy an existing block, edit it, and **C
     - "**HAB early warning:** Sentinel-3 OLCI and Sentinel-2 retrieval of chlorophyll-a ..."
 ```
 
-Then update the headline in `data/profile.yml` (`title`, `affiliation`, `roles`) if it changed.
+The headline under your name follows automatically: it shows your newest current job
+(the first entry whose dates say Present) and its organisation. Add `headline:` and
+`affiliation:` to that entry to word it differently, or set `headline: manual` in
+`data/profile.yml` to fix it by hand.
+
+The tick-box lists of current roles in the job forms are refreshed by a workflow whenever
+`data/experience.yml` changes.
 
 **Example: a new paper under review.** In `data/publications.yml`, add under `entries:`
 
@@ -85,6 +92,12 @@ update by hand. Adding a `doi:` to an entry makes its title a link and helps the
 it on OpenAlex.
 
 In text fields, `**bold**` and `[link text](https://...)` work.
+
+### Pictures
+
+Upload images to `assets/gee/` or `assets/awards/` (on GitHub: open the folder → **Add file →
+Upload files**), then point to them in `data/gee_apps.yml` (`image: "assets/gee/lst.jpg"`) or
+`data/awards.yml` (`image: "assets/awards/snowex.jpg"`). A full `https://` link works too.
 
 ## Files
 

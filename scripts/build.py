@@ -18,6 +18,8 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
+from roles import is_current, plain
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
@@ -149,6 +151,25 @@ def years_since(ym: str, today: dt.date) -> int:
     return max(months // 12, 0)
 
 
+def headline_from(profile: dict, experience: list[dict]) -> dict:
+    """Title + affiliation under your name.
+
+    With `headline: auto` (the default) they come from your newest current job: the first
+    entry in experience.yml whose dates say Present. That entry can set `headline:` and
+    `affiliation:` to word them differently from its role and org.
+    """
+    h = {"title": profile.get("title", ""), "affiliation": profile.get("affiliation", []) or []}
+    if str(profile.get("headline", "auto")).lower() == "auto":
+        cur = next((j for j in experience if is_current(j)), None)
+        if cur:
+            aff = cur.get("affiliation") or [plain(cur.get("org"))]
+            h = {"title": cur.get("headline") or plain(cur.get("role")),
+                 "affiliation": [aff] if isinstance(aff, str) else aff}
+    h["page_title"] = f"{profile.get('name', '')} — {h['title']}"
+    h["meta"] = f"Interactive Resume — {profile.get('name', '')} · {h['title']} · " + " · ".join(h["affiliation"][:1])
+    return h
+
+
 def build_context(today: dt.date) -> dict:
     profile = load("profile.yml", {})
     pubs_file = load("publications.yml", {}) or {}
@@ -203,9 +224,13 @@ def build_context(today: dt.date) -> dict:
         },
     }
 
+    experience = load("experience.yml", [])
+    headline = headline_from(profile, experience)
+
     return {
         "p": profile,
-        "experience": load("experience.yml", []),
+        "h": headline,
+        "experience": experience,
         "education": load("education.yml", []),
         "skills": load("skills.yml", []),
         "gee": load("gee_apps.yml", {}),

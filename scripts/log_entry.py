@@ -15,6 +15,8 @@ from pathlib import Path
 
 import yaml
 
+from roles import end_roles
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 EMPTY = {"", "_no response_", "none", "n/a", "-"}
@@ -106,29 +108,60 @@ def insert(path: Path, marker: str, entry: dict) -> None:
     path.write_text(new, encoding="utf-8")
 
 
+def ticked(text: str) -> list[str]:
+    """Labels of the ticked boxes in a checkboxes answer ('- [X] label')."""
+    return [m.group(1).strip() for m in re.finditer(r"(?mi)^\s*-\s*\[x\]\s*(.+)$", text or "")]
+
+
 def main() -> int:
-    # The issue forms give titles like "[log job] ..." and labels like "log:job".
-    # Labels only stick if they exist in the repo, so the title is checked too.
+    # Work out which form was used: from the label, the title prefix, or the form's
+    # own headings (so it still works if the title was changed).
     labels = os.environ.get("ISSUE_LABELS", "").lower()
     title = os.environ.get("ISSUE_TITLE", "").lower()
-    kind = next((k for k in ("job", "publication", "award")
-                 if f"log:{k}" in labels or title.startswith(f"[log {k}]")), None)
+    body = os.environ.get("ISSUE_BODY", "").lower()
+    kinds = ("job", "publication", "award", "end")
+    headings = {"job": "### role / title", "publication": "### authors",
+                "award": "### award / title", "end": "### roles to end"}
+    kind = next((k for k in kinds if f"log:{k}" in labels or title.startswith(f"[log {k}]")), None)
+    kind = kind or next((k for k in kinds if headings[k] in body), None)
     if not kind:
         print("Not a log-entry issue; nothing to do.")
         return 0
     fields = parse_form(os.environ.get("ISSUE_BODY", ""))
-    fname, marker, entry = build_entry(kind, fields)
-    required = {"job": "role", "publication": "title", "award": "title"}[kind]
-    if not entry.get(required):
-        raise SystemExit(f"The '{required}' field is empty.")
-    insert(DATA / fname, marker, entry)
-    summary = yaml.safe_dump(entry, sort_keys=False, allow_unicode=True, width=1000)
+    exp = DATA / "experience.yml"
+    ended: list[str] = []
+
+    if kind == "end":
+        roles, end = ticked(get(fields, "roles to end")), get(fields, "end date")
+        if not roles or not end:
+            raise SystemExit("Tick at least one role and give an end date.")
+        ended = end_roles(exp, roles, end)
+        if not ended:
+            raise SystemExit("None of the ticked roles is still marked Present.")
+        fname, summary = "experience.yml", "\n".join(f"{r}: ends {end}" for r in ended) + "\n"
+    else:
+        fname, marker, entry = build_entry(kind, fields)
+        required = {"job": "role", "publication": "title", "award": "title"}[kind]
+        if not entry.get(required):
+            raise SystemExit(f"The '{required}' field is empty.")
+        if kind == "job":
+            roles = ticked(get(fields, "current roles that end"))
+            if roles:
+                # Before inserting, so the new job itself can't be ended.
+                end = get(fields, "end date for the ticked") or get(fields, "start")
+                ended = end_roles(exp, roles, end)
+        insert(DATA / fname, marker, entry)
+        summary = yaml.safe_dump(entry, sort_keys=False, allow_unicode=True, width=1000)
+
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"file=data/{fname}\n")
             f.write("entry<<__END__\n" + summary + "__END__\n")
-    print(f"Added to data/{fname}:\n{summary}")
+            f.write(f"ended={'; '.join(ended)}\n")
+    print(f"Updated data/{fname}:\n{summary}")
+    if ended:
+        print("Ended:", "; ".join(ended))
     return 0
 
 
