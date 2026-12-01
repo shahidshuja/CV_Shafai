@@ -1,0 +1,63 @@
+# Your headline details. Edit any line, commit, and the site rebuilds itself.
+
+name: "(Ir.) Shahid S. Shafai"
+title: "Research Scientist · Remote Sensing & Geo-AI"
+page_title: "(Ir.) Shahid S. Shafai — Research Scientist"
+meta_description: "Interactive Resume — (Ir.) Shahid S. Shafai · Research Scientist · Remote Sensing & Geo-AI · SKUAST-K · Farm2i"
+
+affiliation:
+  - "Remote Sensing and Geoinformatics Lab, SKUAST-K"
+  - "Shalimar – 190025, Jammu & Kashmir, India"
+affiliation_note: "Primary role"
+
+# Coloured badges under your name. color: accent | green | amber | purple | teal | red
+roles:
+  - text: "Geospatial Startup Group Coordinator (North India) · FOSSEE-GIS, IIT Bombay"
+    color: accent
+  - text: "Head & Senior Consultant · Geoinformatics Domain · FarmHealth Tech Pvt Ltd"
+    color: green
+  - text: "Founder — Farm2i"
+    color: amber
+    link: { label: "www.farm2i.com", url: "http://www.farm2i.com" }
+
+email: "shahidshafai@gmail.com"
+contacts:
+  - { label: "✉ shahidshafai@gmail.com", url: "mailto:shahidshafai@gmail.com" }
+  - { label: "✉ shafai@skuastkashmir.ac.in", url: "mailto:shafai@skuastkashmir.ac.in" }
+  - { label: "☎ +91-9758083252" }
+  - { label: "⇗ github.com/shahidshuja", url: "https://github.com/shahidshuja" }
+  - { label: "⇗ farm2i.com", url: "http://www.farm2i.com" }
+
+orcid: "0000-0002-7118-480X"
+
+# "yrs exp" on the page is counted from this month.
+career_start: 2020-10
+
+# Citation metrics on the page.
+#   source: auto   -> use the numbers the weekly OpenAlex job writes to data/metrics.yml
+#                     (falls back to the numbers below until that job has run)
+#   source: manual -> always use the numbers below (e.g. if you prefer Google Scholar's)
+metrics:
+  source: auto
+  h_index: 7
+  citations: 186
+
+# Paragraph under "Research profile". **bold** and [links](https://...) work.
+summary: >-
+  Research Scientist with 6+ years of applied experience in satellite-based environmental
+  monitoring, Geo-AI modelling, and multi-sensor Earth Observation across agro-forestry,
+  cryosphere, and water quality domains. Holds an **MSc from ITC, University of Twente,
+  Netherlands** (GPA 8.06) under a competitive ISRO merit scholarship — the world's leading
+  institution for applied remote sensing. Deep expertise in SAR/PolInSAR physics, radiative
+  transfer modelling, and ML/DL pipelines; 12+ Q1 peer-reviewed papers; 5 Google Earth Engine
+  applications in production; Co-PI experience on national and international funded programmes.
+  Founder of Farm2i — India's first satellite and AI-powered Farm Management System for
+  perennial horticulture under Himalayan agro-climatic conditions.
+
+footer:
+  lines:
+    - "Research Scientist · SKUAST-K Shalimar · Founder, Farm2i"
+  links:
+    - { label: "github.com/shahidshuja", url: "https://github.com/shahidshuja" }
+    - { label: "shahidshafai@gmail.com", url: "mailto:shahidshafai@gmail.com" }
+    - { label: "farm2i.com", url: "http://www.farm2i.com" }
