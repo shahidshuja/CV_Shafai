@@ -1,0 +1,148 @@
+# Written automatically by scripts/update_openalex.py. Do not edit; changes are overwritten weekly.
+orcid: 0000-0002-7118-480X
+updated: '2026-12-01'
+works:
+- title: Integrating Satellite Data and Machine Learning for Estimating Rice Straw Biomass and Emissions in Punjab, India
+  year: 2026
+  doi: 10.1007/s44408-026-00144-z
+  venue: Aerosol and Air Quality Research, 26(9), 70.
+  authors: Benipal, A.K.; Kundu, K.; Barnwal, R.P.; Shafai, S.S.
+  citations: 0
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W7165863848
+- title: 'Modeling soil erosion risk in the Kashmir Valley, India: Spatiotemporal dynamics and future projections under CMIP6 climate and land use scenarios'
+  year: 2026
+  doi: 10.1016/j.nxsust.2026.100583
+  venue: Next Sustainability, 8, 100583.
+  authors: Yangzom, P.; Baligah, H.U.; Imtiyaz, I.; Bashir, O.; Shah, T.I.; Shafai, S.S. et al.
+  citations: 0
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W7225243836
+- title: Terrain attributes and seasonal Sentinel-2 covariates for machine learning-based digital mapping of soil organic carbon fractions in a Himalayan watershed
+  year: 2026
+  doi: 10.1038/s41598-026-66839-w
+  venue: Scientific Reports, 16(1), 38683.
+  authors: Zahra, M.; Lone, F.A.; Bashir, O.; Shah, T.I.; Attar, M.I.; Shafai, S.S. et al.
+  citations: 0
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W7203877616
+- title: 'Topographic and Climatic Determinants of Soil Organic Carbon Across Landscapes: A Meta‐Analysis'
+  year: 2026
+  doi: 10.1002/ldr.70880
+  venue: Land Degradation and Development, 37(17), 12023–12040.
+  authors: Sharma, V.; Baligah, H.U.; Shah, T.I.; Shafai, S.S.; Bashir, O.; Madhi, S.S. et al.
+  citations: 1
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W7202161921
+- title: Soil Bulk Density Estimation by a Novel Pedotransfer Function Tailored on Hilly Terrains
+  year: 2025
+  doi: 10.1007/s41748-025-00663-6
+  venue: Earth Systems and Environment, 9(3), 1615–1633.
+  authors: Bashir, O.; Bangroo, S.A.; Amjid, S.; Nasta, P.; Shafai, S.S.; Palladino, M. et al.
+  citations: 6
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W4411535368
+- title: Geostatistical modeling approach for studying total soil nitrogen and phosphorus under various land uses of North-Western Himalayas
+  year: 2024
+  doi: 10.1016/j.ecoinf.2024.102520
+  venue: Ecological Informatics, 80, 102520.
+  authors: Bashir, O.; Bangroo, S.A.; Shafai, S.S.; Senesi, N.; Kader, S.; Alamri, S.A.
+  citations: 45
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W4391756193
+- title: Mathematical vs. machine learning models for particle size distribution in fragile soils of North-Western Himalayas
+  year: 2024
+  doi: 10.1007/s11368-024-03820-y
+  venue: Journal of Soils and Sediments, 24(6), 2294–2308.
+  authors: Bashir, O.; Bangroo, S.A.; Shafai, S.S.; Shah, T.I.; Kader, S.; Jaufer, L. et al.
+  citations: 13
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W4399391060
+- title: 'Unlocking the potential of soil potassium: Geostatistical approaches for understanding spatial variations in Northwestern Himalayas'
+  year: 2024
+  doi: 10.1016/j.ecoinf.2024.102592
+  venue: Ecological Informatics, 81, 102592.
+  authors: Bashir, O.; Bangroo, S.A.; Shafai, S.S.; Senesi, N.; Naikoo, N.B.; Kader, S. et al.
+  citations: 13
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W4394610670
+- title: Unveiling topographic impacts on soil texture in mountainous forest landscape of Kashmir
+  year: 2024
+  doi: 10.5958/2349-297x.2024.00049.9
+  venue: SKUAST JOURNAL OF RESEARCH, 26(3), 456–460.
+  authors: Bangroo, S.A.; Najar, G.R.; Wani, J.A.; Shafai, S.S.; Yangzom, P.; Islam, T. et al.
+  citations: 1
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W4403251902
+- title: 'Climate-Change-Driven Droughts and Tree Mortality: Assessing the Potential of UAV-Derived Early Warning Metrics'
+  year: 2023
+  doi: 10.3390/rs15102627
+  venue: Remote Sensing, 15(10), 2627.
+  authors: Ewane, E.B.; Mohan, M.; Bajaj, S.; Galgamuwa, G.A.P.; Watt, M.S.; Arachchige, P.S.P. et al.
+  citations: 45
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W4377103583
+- title: Polarimetric Interferometric Decomposition
+  year: 2023
+  doi: 10.1201/9781003204466-3
+  venue: CRC Press eBooks, 45–87.
+  authors: Shafai, S.S.; Kumar, S.; Aghababaei, H.; Kulshrestha, A.
+  citations: 0
+  first_author: true
+  is_published: true
+  openalex_id: https://openalex.org/W4317831535
+- title: Understanding the linkages between spatio-temporal urban land system changes and land surface temperature in Srinagar City, India, using image archives from Google Earth Engine
+  year: 2023
+  doi: 10.1007/s11356-023-28889-9
+  venue: Environmental Science and Pollution Research, 30(49), 107281–107295.
+  authors: Murtaza, K.O.; Shafai, S.S.; Shahid, P.; Romshoo, S.A.
+  citations: 14
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W4385283435
+- title: Simulating Spatiotemporal Changes in Land Use and Land Cover of the North-Western Himalayan Region Using Markov Chain Analysis
+  year: 2022
+  doi: 10.3390/land11122276
+  venue: Land, 11(12), 2276.
+  authors: Bashir, O.; Bangroo, S.A.; Guo, W.; Meraj, G.; Ayele, G.T.; Naikoo, N.B. et al.
+  citations: 39
+  first_author: false
+  is_published: true
+  openalex_id: https://openalex.org/W4311373138
+- title: PolInSAR Coherence and Entropy‐Based Hybrid Decomposition Model
+  year: 2020
+  doi: 10.1029/2020ea001279
+  venue: Earth and Space Science, 7(10), e2020EA001279.
+  authors: Shafai, S.S.; Kumar, S.
+  citations: 17
+  first_author: true
+  is_published: true
+  openalex_id: https://openalex.org/W3086114927
+- title: Change Detection of Land Use/Land Cover of Sardar Sorovar Command Area, India, Using Arc-Gis Tools
+  year: 2019
+  doi: 10.1007/978-981-13-6148-7_20
+  venue: Lecture notes on multidisciplinary industrial engineering, 185–193.
+  authors: Shafai, S.S.; Mishra, N.; Kumar, S.; Kumar, M.P.
+  citations: 2
+  first_author: true
+  is_published: true
+  openalex_id: https://openalex.org/W2953672391
+- title: Water Conservation For Irrigation In Hilly Areas
+  year: 2017
+  doi: 10.5281/zenodo.883003
+  venue: Zenodo (CERN European Organization for Nuclear Research).
+  authors: Shafai, S.S.
+  citations: 0
+  first_author: true
+  is_published: false
+  openalex_id: https://openalex.org/W3208628409
