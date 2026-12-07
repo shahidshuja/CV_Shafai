@@ -1,6 +1,6 @@
 # Written automatically by scripts/update_openalex.py. Do not edit; changes are overwritten weekly.
 orcid: 0000-0002-7118-480X
-updated: '2026-12-01'
+updated: '2026-12-07'
 works:
 - title: Integrating Satellite Data and Machine Learning for Estimating Rice Straw Biomass and Emissions in Punjab, India
   year: 2026
@@ -115,7 +115,7 @@ works:
   doi: 10.3390/land11122276
   venue: Land, 11(12), 2276.
   authors: Bashir, O.; Bangroo, S.A.; Guo, W.; Meraj, G.; Ayele, G.T.; Naikoo, N.B. et al.
-  citations: 39
+  citations: 40
   first_author: false
   is_published: true
   openalex_id: https://openalex.org/W4311373138
